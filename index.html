@@ -53,9 +53,11 @@ function updateSize(){
  canvas.className=size;
  s.cssText='width:'+x+'px;height:'+y+'px;transform:translate('+Math.round((w-x*ratio)/2)+'px,'+Math.round((h-y*ratio)/2)+'px) scale('+ratio+')'
 }
+let clamped=null;
 function remember(){
  const f=frame.contentWindow,d=frame.contentDocument;
  if(!d?.querySelector('.hero'))return null;
+ if(clamped?.doc===d&&Math.abs(f.scrollY-clamped.y)<2)return clamped.point;
  let sections=[...d.querySelectorAll('main>section,footer')],n=0;
  sections.forEach((x,i)=>{if(x.offsetTop<=f.scrollY+2)n=i});
  const x=sections[n];
@@ -64,7 +66,9 @@ function remember(){
 function recover(point){
  if(!point)return;
  const f=frame.contentWindow,d=frame.contentDocument,x=point.id?d.getElementById(point.id):d.querySelectorAll('main>section,footer')[point.n];if(!x)return;
- f.scrollTo({top:point.end?d.documentElement.scrollHeight:x.offsetTop+point.ratio*x.offsetHeight,behavior:"instant"})
+ const target=point.end?d.documentElement.scrollHeight:x.offsetTop+point.ratio*x.offsetHeight;
+ f.scrollTo({top:target,behavior:"instant"});
+ clamped=!point.end&&f.scrollY+2<target?{doc:d,y:f.scrollY,point}:null;
 }
 let frameVersion=0;
 frame.onload=async()=>{
@@ -74,13 +78,11 @@ frame.onload=async()=>{
  await d.fonts.ready;
  if(version!==frameVersion||d!==frame.contentDocument||!d.body.classList.contains(active))return;
  const pos=restore;restore=null;
- if(pos){recover(pos);requestAnimationFrame(()=>{if(version===frameVersion&&d===frame.contentDocument)recover(pos)})}
+ if(pos)recover(pos);
 };
 function restoreSize(point){
- const f=frame.contentDocument;
+ ++frameVersion;
  recover(point);
- const version=++frameVersion;
- requestAnimationFrame(()=>{if(version===frameVersion&&f===frame.contentDocument)recover(point)});
 }
 function pick(k){
  if(active===k)return;
