@@ -230,6 +230,58 @@ footer .logo{font-size:6.6vw}
  .offer p{font-size:5.7vw}
  .diptych>img{object-position:50% 35%}
 }
+.sessions .lead,.reason p,.ending p,.dinner .dinner-text .how{font:430 clamp(15px,1.43vw,25px)/1.36 var(--font);letter-spacing:-.019em;text-wrap:pretty}
+.sessions .lead{margin:-1.5vw var(--pad) 2.25vw;font-size:clamp(16px,1.72vw,30px)}
+.moves{flex-wrap:wrap}
+.reasons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));flex:0 0 100%;grid-column:1/-1;gap:3.5vw;background:var(--paper);padding:2.25vw var(--pad) 3.6vw}
+.home .reasons{padding:0;gap:1.2vw}
+.home .reason{padding-right:1.2vw}
+.reason h3{font:715 clamp(18px,1.84vw,35px)/1.13 var(--font);letter-spacing:-.036em;margin-bottom:.48em;text-wrap:balance}
+.home .reason h3{font-weight:620}
+.lime .dinner{margin-top:0}
+.dinner .dinner-text{width:55%;padding:3.8vw var(--pad)}
+.dinner h2{white-space:nowrap}
+.dinner .dinner-text>p:not(.how){font-size:2.1vw;line-height:1.12;font-weight:630}
+.dinner .dinner-text .how{margin-top:1em;max-width:31em}
+.example{font-size:clamp(16px,1.48vw,28px);font-weight:650;letter-spacing:-.022em;color:var(--accent);border-bottom:1.5px solid currentColor;display:inline-flex;gap:.45em;align-items:center;padding-bottom:.13em;margin-top:1.5em}
+.dinner svg.swoop:not(.underline){top:auto;bottom:2.7vw;left:36.4%;width:13.3vw;height:4.65vw}
+.last .ending{flex:1}
+.last .ending h2{max-width:none}
+.ending p{max-width:33em;margin-top:.85em}
+#dialogCopy{white-space:pre-line}
+dialog.item #dialogImage[hidden]+.copy{padding-top:60px}
+@media(min-width:551px) and (max-width:965px){
+ .dinner svg.swoop:not(.underline){display:none}
+ .dinner .dinner-text>p:not(.how){font-size:max(18px,2.17vw)}
+ .home .move-caption{font-size:max(18px,2.3vw)}
+ .home .move-caption b{font-size:max(14px,1.6vw)}
+ .home .move-caption{flex-wrap:wrap-reverse}
+ .reason h3{min-height:2.25em}
+ .last .cta{font-size:max(17px,2.82vw)}
+}
+@media(max-width:550px){
+ .sessions .lead{font-size:clamp(16px,4.36vw,20px);margin:-2vw var(--pad) 6.2vw}
+ .sessions .moves{display:flex;flex-direction:column;flex-wrap:nowrap;gap:0;background:var(--paper)}
+ .home .moves{margin-bottom:0}
+ .reasons{display:contents}
+ .move:first-child{order:1}.reason:first-child{order:2}
+ .move:nth-child(2){order:3}.reason:nth-child(2){order:4}
+ .move:nth-child(3){order:5}.reason:nth-child(3){order:6}
+ .reason{padding:4.5vw var(--pad) 7.7vw}
+ .home .reason{padding:2.7vw 0 7.8vw}
+ .reason h3{font-size:clamp(19px,5.23vw,25px);margin-bottom:.33em}
+ .reason p,.ending p,.dinner .dinner-text .how{font-size:clamp(16px,4.18vw,20px)}
+ .move .move-icon{display:flex;opacity:1;transform:none;width:8vw;height:8vw;top:3vw;right:3vw;font-size:4.3vw}
+ .dinner{padding-bottom:47vw}
+ .dinner .dinner-text{width:100%;padding:7vw var(--pad) 0}
+ .dinner .dinner-text>p:not(.how){font-size:5.4vw;max-width:none}
+ .dinner .dinner-text .how{margin-top:3.1vw;max-width:none}
+ .example{margin-top:4.8vw;font-size:clamp(16px,4.25vw,22px)}
+ .dinner .salmon{height:48vw;width:76%;top:auto;bottom:0;right:-4%}
+ .dinner svg.swoop:not(.underline){left:6vw;bottom:23vw;width:24vw;height:9vw}
+ .last .ending h2{margin:0}
+ .ending p{margin:3vw 0 5vw}
+}
 
 /*Copyright 2011 The Montserrat Project Authors (https://github.com/JulietaUla/Montserrat) Montserrat-Italic[wght].ttf: Copyright 2011 The Montserrat Project Authors (https://github.com/JulietaUla/Montserrat)
 
@@ -331,13 +383,17 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         <div class="hero-text">
         <span class="free">Бесплатно</span>
         <h1>Хочу<span class="br"> </span>похудеть.<br>С чего<span class="br"> </span>начать?</h1></div></div>
-        <div class="offer"><p>3 домашние тренировки<br>и конструктор ужина</p><button type="button" class="cta" data-pick="all" aria-haspopup="dialog">Начать в MAX <svg viewBox="0 0 28 28" aria-hidden="true" class="arrow"><path d="M4 24 24 4M5.5 4H24v18.5"/></svg></button></div></section><section class="sessions" id="workouts"><h2>Выберите тренировку на сегодня</h2><div class="moves"><button class="move" type="button" data-pick="0" aria-haspopup="dialog" aria-label="Мягкий старт, 9 минут. Подробнее"><span class="sport is-first"><img loading="lazy" src="assets/ec0d383015317410.webp" alt=""></span>
-        <span class="move-caption"><b>9 мин <span class="slash">/</span></b><span>Мягкий старт</span></span><span class="move-icon"><svg viewBox="0 0 28 28" aria-hidden="true" class="arrow"><path d="M4 24 24 4M5.5 4H24v18.5"/></svg></span></button><button class="move" type="button" data-pick="1" aria-haspopup="dialog" aria-label="Базовая, 16 минут. Подробнее"><span class="sport "><img loading="lazy" src="assets/74259b303bf2b0d3.webp" alt=""></span>
-        <span class="move-caption"><b>16 мин <span class="slash">/</span></b><span>Базовая</span></span><span class="move-icon"><svg viewBox="0 0 28 28" aria-hidden="true" class="arrow"><path d="M4 24 24 4M5.5 4H24v18.5"/></svg></span></button><button class="move" type="button" data-pick="2" aria-haspopup="dialog" aria-label="Кардио и сила, 9 минут. Подробнее"><span class="sport "><img loading="lazy" src="assets/6e9a66a8384a8e8c.webp" alt=""></span>
-        <span class="move-caption"><b>9 мин <span class="slash">/</span></b><span>Кардио и сила</span></span><span class="move-icon"><svg viewBox="0 0 28 28" aria-hidden="true" class="arrow"><path d="M4 24 24 4M5.5 4H24v18.5"/></svg></span></button></div></section><section class="dinner" id="food"><div class="salmon"><img loading="lazy" alt="Тёплая тарелка с лососем, овощами и крупой" src="assets/30bcd141b8327c7c.webp"></div>
-    <div class="dinner-text"><h2>А что на ужин?</h2><p>В подарок — конструктор<br>тёплой тарелки</p></div>
+        <div class="offer"><p>3 домашние тренировки<br>и конструктор ужина</p><button type="button" class="cta" data-pick="all" aria-haspopup="dialog">Забрать в MAX <svg viewBox="0 0 28 28" aria-hidden="true" class="arrow"><path d="M4 24 24 4M5.5 4H24v18.5"/></svg></button></div></section><section class="sessions" id="workouts"><h2>Выберите тренировку на сегодня</h2>
+    <p class="lead">В MAX вы получите все три видео. Выбирайте по самочувствию и занимайтесь в своём темпе.</p>
+    <div class="moves"><button class="move" aria-describedby="why0" type="button" data-pick="0" aria-haspopup="dialog" aria-label="Мягкий старт, 9 минут. Подробнее"><span class="sport is-first"><img loading="lazy" src="assets/ec0d383015317410.webp" alt=""></span>
+        <span class="move-caption"><b>9 мин <span class="slash">/</span></b><span>Мягкий старт</span></span><span class="move-icon"><svg viewBox="0 0 28 28" aria-hidden="true" class="arrow"><path d="M4 24 24 4M5.5 4H24v18.5"/></svg></span></button><button class="move" aria-describedby="why1" type="button" data-pick="1" aria-haspopup="dialog" aria-label="Базовая, 16 минут. Подробнее"><span class="sport "><img loading="lazy" src="assets/74259b303bf2b0d3.webp" alt=""></span>
+        <span class="move-caption"><b>16 мин <span class="slash">/</span></b><span>Базовая</span></span><span class="move-icon"><svg viewBox="0 0 28 28" aria-hidden="true" class="arrow"><path d="M4 24 24 4M5.5 4H24v18.5"/></svg></span></button><button class="move" aria-describedby="why2" type="button" data-pick="2" aria-haspopup="dialog" aria-label="Кардио и сила, 9 минут. Подробнее"><span class="sport "><img loading="lazy" src="assets/6e9a66a8384a8e8c.webp" alt=""></span>
+        <span class="move-caption"><b>9 мин <span class="slash">/</span></b><span>Кардио и сила</span></span><span class="move-icon"><svg viewBox="0 0 28 28" aria-hidden="true" class="arrow"><path d="M4 24 24 4M5.5 4H24v18.5"/></svg></span></button><div class="reasons"><div class="reason"><h3>Хочется только полежать?</h3><p id="why0">Так и сделайте. Вся тренировка проходит лёжа на коврике. Плавными поворотами корпуса вы разомнёте спину и плечи.</p></div><div class="reason"><h3>Возвращаетесь после паузы?</h3><p id="why1">Начните с шагов в стороны и переходите к планке. Два тренера покажут варианты с опорой на колени и на носки.</p></div><div class="reason"><h3>Нужно взбодриться?</h3><p id="why2">Энергичные шаги и подъёмы коленей чередуются с силовыми упражнениями. За девять минут поработает всё тело.</p></div></div></div></section><section class="dinner" id="food"><div class="salmon"><img loading="lazy" alt="Тёплая тарелка с лососем, овощами и крупой" src="assets/30bcd141b8327c7c.webp"></div>
+    <div class="dinner-text"><h2>А что на ужин?</h2><p>В подарок — конструктор тёплой тарелки</p>
+    <p class="how">Дома есть рис и пара яиц? Выберите их в конструкторе, добавьте брокколи и кунжут. Он подскажет, сколько взять на одну порцию и как всё приготовить.</p>
+    <span class="example">Посмотреть пример ужина <svg viewBox="0 0 28 28" aria-hidden="true" class="arrow"><path d="M4 24 24 4M5.5 4H24v18.5"/></svg></span></div>
     <svg class="swoop" viewBox="0 0 146 51" aria-hidden="true"><path d="M4 4Q54 65 139 17M106 13L140 16L118 44"/></svg>
-    <button type="button" class="mealplate" data-pick="food" aria-haspopup="dialog" aria-label="Как работает конструктор ужина"></button></section><section class="stories" id="stories" aria-labelledby="people">
+    <button type="button" class="mealplate" data-pick="food" aria-haspopup="dialog" aria-label="Посмотреть пример ужина"></button></section><section class="stories" id="stories" aria-labelledby="people">
     <div class="stories-title"><h2 id="people">Результаты участниц <em>#Sekta</em></h2>
     <div class="arrows"><button aria-label="Предыдущая история" type="button" id="back"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M2 14h23M14 3l11 11-11 11"/></svg></button><button aria-label="Следующая история" type="button" id="forward"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M2 14h23M14 3l11 11-11 11"/></svg></button></div></div>
     <div class="rail" aria-label="Фотографии до и после" role="group"><article class="story"><button class="case" type="button" aria-label="Увеличить фото до и после. Татьяна" aria-haspopup="dialog" data-lightbox="Татьяна · −8,3 кг">
@@ -349,14 +405,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         <span class="by"><span>Полина</span><b>−13&nbsp;кг</b></span></button></article><article class="story"><button class="case" type="button" aria-label="Увеличить фото до и после. Арина" aria-haspopup="dialog" data-lightbox="Арина · −8,8 кг">
         <span class="photo" style="--w:559;--h:288;--x:176;--y:106"><img loading="lazy" width="910" height="475" alt="Арина, фотографии до и после курса #Sekta" src="assets/7fe7625402b54ff2.jpg"></span>
         <span class="by"><span>Арина</span><b>−8,8&nbsp;кг</b></span></button></article></div>
-    <div class="credit"><p>Это результаты участниц курсов школы. У&nbsp;каждой свой темп.</p><span class="position" aria-live="polite"></span></div></section><section class="last"><h2>Ваша первая тренировка&nbsp;— в&nbsp;MAX</h2><button type="button" class="cta" data-pick="all" aria-haspopup="dialog">Начать в MAX <svg viewBox="0 0 28 28" aria-hidden="true" class="arrow"><path d="M4 24 24 4M5.5 4H24v18.5"/></svg></button></section></main>
+    <div class="credit"><p>На фото — участницы до и после полных курсов #Sekta. Результаты индивидуальны.</p><span class="position" aria-live="polite"></span></div></section><section class="last"><div class="ending"><h2>Начните с&nbsp;9&nbsp;минут</h2><p>Запустите бота #Sekta в&nbsp;MAX и&nbsp;бесплатно получите три домашние тренировки и&nbsp;конструктор ужина в&nbsp;одном чате.</p></div><button type="button" class="cta" data-pick="all" aria-haspopup="dialog">Начать в MAX <svg viewBox="0 0 28 28" aria-hidden="true" class="arrow"><path d="M4 24 24 4M5.5 4H24v18.5"/></svg></button></section></main>
     <footer><a class="logo" href="#top" aria-label="#Sekta, наверх">#sekta</a><a href="#top">Наверх <svg viewBox="0 0 28 28" aria-hidden="true"><path d="M2 14h23M14 3l11 11-11 11"/></svg></a></footer>
     <dialog aria-labelledby="dialogTitle"><div class="popup">
     <form method="dialog"><button aria-label="Закрыть" class="close"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3L21 21M3 21L21 3"/></svg></button></form>
     <div id="dialogImage"></div><div class="copy"><h2 id="dialogTitle"></h2><p id="dialogCopy"></p>
-    <button class="cta" id="next" type="button">Начать в MAX <svg viewBox="0 0 28 28" aria-hidden="true" class="arrow"><path d="M4 24 24 4M5.5 4H24v18.5"/></svg></button>
+    <button class="cta" id="next" type="button">Забрать в MAX <svg viewBox="0 0 28 28" aria-hidden="true" class="arrow"><path d="M4 24 24 4M5.5 4H24v18.5"/></svg></button>
     <p id="note">В этом макете переход в MAX пока не подключён.</p></div></div></dialog>
-    <script>const activities=[["Мягкий старт", 9, "Тренировка лёжа. Для дней, когда хочется мягко размяться и никуда не спешить."], ["Базовая", 16, "Повторяйте движения за тренером в своём темпе. Всё, что понадобится, — немного свободного места дома."], ["Кардио и сила", 9, "Короткое занятие для всего тела. Чередуйте энергичные движения и силовые упражнения."]];
+    <script>const activities=[["Мягкий старт", 9, "Хочется только полежать?", "Так и сделайте. Вся тренировка проходит лёжа на коврике. Плавными поворотами корпуса вы разомнёте спину и плечи.", "После дня за компьютером расстелите коврик. В этом занятии из Заботливого курса вы будете двигаться лёжа на спине и на животе. Повторяйте плавные повороты за тренерами в удобном темпе."], ["Базовая", 16, "Возвращаетесь после паузы?", "Начните с шагов в стороны и переходите к планке. Два тренера покажут варианты с опорой на колени и на носки.", "Освободите место для пары шагов в каждую сторону и расстелите коврик. Тренеры показывают два варианта планки одновременно. Можно начать с опоры на колени, а затем попробовать вариант на носках."], ["Кардио и сила", 9, "Нужно взбодриться?", "Энергичные шаги и подъёмы коленей чередуются с силовыми упражнениями. За девять минут поработает всё тело.", "Попробуйте эту зарядку утром или в перерыве между делами. Начните с шагов на месте, подключите руки и поднимайте колени выше. Двигайтесь в своём темпе, даже если тренеры идут быстрее."]];
 // Для запуска вставьте сюда согласованную ссылку на бота MAX.
 const MAX_URL = "";
 const one=s=>document.querySelector(s);
@@ -373,15 +429,15 @@ function show(title,copy,img,mode){
 }
 function toMax(){
  if(MAX_URL){window.location.assign(MAX_URL);return}
- show("Бесплатно в MAX","Выберите одну из трёх домашних тренировок на 9 или 16 минут. Бонусом получите конструктор ужина из продуктов, которые есть дома.",null,"max");
+ show("Бесплатно в MAX","Запустите бота #Sekta. В чате вы получите три видео для занятий дома и конструктор ужина. Можно начать с тренировки или сразу собрать рецепт на вечер.",null,"max");
 }
 next.onclick=toMax;
 many('[data-pick]').forEach(el=>el.onclick=()=>{
  const k=el.dataset.pick;
  if (k==='all')return toMax();
- if(k==='food')return show("Конструктор ужина","Выберите продукты, которые есть дома. В MAX вы узнаете, как собрать из них тёплую тарелку. Например, гречку с запечённой рыбой и овощами.",one('.salmon img'),'item');
- const [title,min,copy]=activities[Number(k)];
- show(title+' · '+min+' мин',copy+" Видео откроется в боте MAX.",el.querySelector('.sport'),'item')
+ if(k==='food')return show("Рис с яйцами и брокколи","На одну порцию возьмите 150 г готового риса, 2 яйца, 150 г брокколи и 1 чайную ложку кунжута.\n\nСварите яйца вкрутую и разрежьте пополам. Брокколи разделите на соцветия и приготовьте на пару. Выложите всё на тёплый рис и посыпьте кунжутом.\n\nВ конструкторе можно заменить рис гречкой, а яйца — нутом. Рецепт изменится под ваш выбор.",null,'item');
+ const [title,min,lead,summary,copy]=activities[Number(k)];
+ show(title+' · '+min+' мин',copy,el.querySelector('.sport'),'item')
 });
 many('[data-lightbox]').forEach(el=>el.onclick=()=>show(el.dataset.lightbox,"До и после обучения на курсе #Sekta.",el.querySelector('.photo'),'lightbox'));
 dialog.addEventListener('click',ev=>{

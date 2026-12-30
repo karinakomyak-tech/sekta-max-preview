@@ -40,7 +40,7 @@ iframe{border:0;position:absolute;top:0;left:0;display:block;background:#fff;wid
 </div></header>
 <div id="canvas" class="full"><iframe title="Предпросмотр лендинга #sekta"></iframe></div>
 <script>
-const pages={"home": "01-home.html", "orange": "02-orange.html", "lime": "03-lime.html"};
+const pages={"home": "01-home.html?v=e3542cac", "orange": "02-orange.html?v=dfd82578", "lime": "03-lime.html?v=3d6395db"};
 const frame=document.querySelector('iframe'),canvas=document.querySelector('#canvas');
 let active='',size='full',restore=null;
 function updateSize(){
@@ -71,7 +71,7 @@ function pick(k){
  if(active===k)return;
  restore=remember();active=k;
  document.querySelectorAll('[data-t]').forEach(t=>t.setAttribute('aria-pressed',String(t.dataset.t===active)));
- frame.contentWindow.location.replace(pages[k]);history.replaceState(null,'','#'+k);
+ frame.contentWindow.location.replace(new URL(pages[k],document.baseURI).href);history.replaceState(null,'','#'+k);
 }
 document.querySelectorAll('[data-t]').forEach(t=>t.onclick=()=>pick(t.dataset.t));
 document.querySelectorAll('[data-size]').forEach(t=>t.onclick=()=>{let point=remember();size=t.dataset.size;document.querySelectorAll('[data-size]').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.size===size)));updateSize();requestAnimationFrame(()=>recover(point))});
