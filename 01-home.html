@@ -420,6 +420,18 @@ dialog.item #dialogImage[hidden]+.copy{padding-top:60px}
  .h-orange .offer p{font-size:5.58vw}
  .h-orange h1{line-height:.971}
 }
+
+#dialogImage>img.editorial{width:100%;height:auto;display:block;aspect-ratio:16/9;object-fit:cover;background:var(--paper)}
+dialog.recipe .copy,dialog.max .copy{padding-top:20px;border-top:0}
+dialog.recipe #dialogImage[hidden]+.copy,dialog.max #dialogImage[hidden]+.copy{padding-top:62px}
+.recipe .serves{margin-top:12px}
+@media(max-width:550px){
+ .recipe .copy{padding:16px 18px 20px}
+ .recipe .copy p,.recipe .serves{font-size:16px;line-height:1.33}
+ .recipe .copy .cta{font-size:clamp(16px,4.75vw,20px);margin-top:18px}
+ .recipe .close{background:#fff;border-color:transparent;color:#111}
+ .recipe #dialogImage>img.editorial{max-height:26svh}
+}
 .school{
   --muted:color-mix(in srgb,var(--paper) 75%,var(--ink));
   display:grid;align-items:start;
@@ -827,6 +839,10 @@ function show(title,copy,img,mode){
   pic.replaceChildren();
   if(img){const el=img.cloneNode(true);el.removeAttribute('loading');el.querySelectorAll('img').forEach(x=>x.removeAttribute('loading'));pic.append(el)}
   pic.hidden=!img; next.hidden=mode!=='item'; note.hidden=mode!=='max';
+  if (img && img.classList.contains('editorial')){
+   const displayed=pic.firstElementChild;
+   displayed.onerror=()=>{if(pic.firstElementChild===displayed){pic.hidden=true;pic.replaceChildren()}};
+  }
   dialog.className=mode;
   if(!dialog.open) dialog.showModal();
   dialog.scrollTop=0; one(".close").focus({preventScroll:true});
@@ -845,10 +861,18 @@ const recipes = {
   'Нарежь тыкву кубиками и запеки до мягкости. Смешай с тёплой киноа. Выложи сверху ломтики форели и сбрызни лимонным соком.',
   'Вместо киноа подойдёт и запечённый картофель.']
 };
+function cardPicture(url,caption){
+ const media=document.createElement('img');
+ media.width=880;media.height=495;media.className='editorial';
+ media.alt=caption;media.decoding='async';
+ media.src=url;
+ return media;
+}
+const plates={food:"assets/c2b5739f8d64ec28.webp",food1:"assets/667f9a9061da17e2.webp",food2:"assets/47f8347b52bc4f7c.webp"};
 function toMax(builder=false){
  if(MAX_URL){window.location.assign(MAX_URL);return}
  const food=builder===true || dialog.open && dialog.classList.contains('recipe') || !dialog.open && document.body.classList.contains('lime');
- show("Бесплатно в MAX",food ? "Запусти бота #Sekta и открой конструктор. Выбери основу, белок, овощи и заправку. Увидишь список продуктов и шаги приготовления. Рецепт можно сохранить.\n\nВ этом же чате найдёшь три домашние тренировки." : "Запусти бота #Sekta. В чате появятся три видео с тренерами и конструктор ужина.\n\nВыбери тренировку на 9 или 16 минут. А если хочется начать с ужина, отметь продукты, которые есть дома, и получи рецепт.",null,"max");
+ show("Бесплатно в MAX",food ? "Запусти бота #Sekta и открой конструктор. Выбери основу, белок, овощи и заправку. Увидишь список продуктов и шаги приготовления. Рецепт можно сохранить.\n\nВ этом же чате найдёшь три домашние тренировки." : "Запусти бота #Sekta. В чате появятся три видео с тренерами и конструктор ужина.\n\nВыбери тренировку на 9 или 16 минут. А если хочется начать с ужина, отметь продукты, которые есть дома, и получи рецепт.",cardPicture("assets/aebc91e17af4b664.webp",""),"max");
 }
 next.onclick=toMax;
 many('[data-pick]').forEach(el=>el.onclick=()=>{
@@ -857,7 +881,7 @@ many('[data-pick]').forEach(el=>el.onclick=()=>{
  if(recipes[k]){
     const [title,items,steps,swap]=recipes[k];
     one('#next span').textContent='Собрать свой ужин в MAX';
-    show(title,[items,steps,swap].join('\n\n'),null,'item');
+    show(title,[items,steps,swap].join('\n\n'),cardPicture(plates[k],title),'item');
     dialog.classList.add('recipe');
     return
  }
