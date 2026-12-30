@@ -40,7 +40,7 @@ iframe{border:0;position:absolute;top:0;left:0;display:block;background:#fff;wid
 </div></header>
 <div id="canvas" class="full"><iframe title="Предпросмотр лендинга #sekta"></iframe></div>
 <script>
-const pages={"home": "01-home.html?v=e3542cac", "orange": "02-orange.html?v=dfd82578", "lime": "03-lime.html?v=3d6395db"};
+const pages={"home": "01-home.html?v=0ba11ae6", "orange": "02-orange.html?v=beb94caf", "lime": "03-lime.html?v=fb75e891"};
 const frame=document.querySelector('iframe'),canvas=document.querySelector('#canvas');
 let active='',size='full',restore=null;
 function updateSize(){
@@ -59,11 +59,11 @@ function remember(){
  let sections=[...d.querySelectorAll('main>section,footer')],n=0;
  sections.forEach((x,i)=>{if(x.offsetTop<=f.scrollY+2)n=i});
  const x=sections[n];
- return {n,ratio:Math.max((f.scrollY-x.offsetTop)/x.offsetHeight,0),end:f.scrollY+f.innerHeight>=d.documentElement.scrollHeight-1}
+ return {n,id:x.id,ratio:Math.max((f.scrollY-x.offsetTop)/x.offsetHeight,0),end:f.scrollY+f.innerHeight>=d.documentElement.scrollHeight-1}
 }
 function recover(point){
  if(!point)return;
- const f=frame.contentWindow,d=frame.contentDocument,x=d.querySelectorAll('main>section,footer')[point.n];if(!x)return;
+ const f=frame.contentWindow,d=frame.contentDocument,x=point.id?d.getElementById(point.id):d.querySelectorAll('main>section,footer')[point.n];if(!x)return;
  f.scrollTo({top:point.end?d.documentElement.scrollHeight:x.offsetTop+point.ratio*x.offsetHeight,behavior:"instant"})
 }
 frame.onload=async()=>{await frame.contentDocument.fonts.ready;recover(restore);restore=null};
