@@ -374,6 +374,9 @@ dialog.recipe #dialogImage[hidden]+.copy,dialog.max #dialogImage[hidden]+.copy{p
  .recipe .close{background:#fff;border-color:transparent;color:#111}
  .recipe #dialogImage>img.editorial{max-height:26svh}
 }
+
+dialog.max #dialogImage{background:var(--paper)}
+dialog.max #dialogImage>img.editorial{aspect-ratio:1/1;height:auto;width:min(45svh,100%);margin-inline:auto;object-fit:contain}
 .school{
   --muted:color-mix(in srgb,var(--paper) 75%,var(--ink));
   display:grid;align-items:start;
@@ -622,10 +625,11 @@ function cardPicture(url,caption){
  return media;
 }
 const plates={food:"assets/c2b5739f8d64ec28.webp",food1:"assets/667f9a9061da17e2.webp",food2:"assets/47f8347b52bc4f7c.webp"};
+const workoutCovers=["assets/7736f066d546c2a0.webp","assets/1da9251336146abb.webp","assets/3dd86233acbc67f1.webp"];
 function toMax(builder=false){
  if(MAX_URL){window.location.assign(MAX_URL);return}
  const food=builder===true || dialog.open && dialog.classList.contains('recipe') || !dialog.open && document.body.classList.contains('lime');
- show("Бесплатно в MAX",food ? "Запусти бота #Sekta и открой конструктор. Выбери основу, белок, овощи и заправку. Увидишь список продуктов и шаги приготовления. Рецепт можно сохранить.\n\nВ этом же чате найдёшь три домашние тренировки." : "Запусти бота #Sekta. В чате появятся три видео с тренерами и конструктор ужина.\n\nВыбери тренировку на 9 или 16 минут. А если хочется начать с ужина, отметь продукты, которые есть дома, и получи рецепт.",cardPicture("assets/3b3272c2d26f2d80.webp",""),"max");
+ show("Бесплатно в MAX",food ? "Запусти бота #Sekta и открой конструктор. Выбери основу, белок, овощи и заправку. Увидишь список продуктов и шаги приготовления. Рецепт можно сохранить.\n\nВ этом же чате найдёшь три домашние тренировки." : "Запусти бота #Sekta. В чате появятся три видео с тренерами и конструктор ужина.\n\nВыбери тренировку на 9 или 16 минут. А если хочется начать с ужина, отметь продукты, которые есть дома, и получи рецепт.",cardPicture("assets/2c01306ea41af27c.webp",""),"max");
 }
 next.onclick=toMax;
 many('[data-pick]').forEach(el=>el.onclick=()=>{
@@ -640,7 +644,7 @@ many('[data-pick]').forEach(el=>el.onclick=()=>{
  }
  const [title,min,lead,summary,copy]=activities[Number(k)];
  one('#next span').textContent='Все 3 тренировки в MAX';
- show(title+' · '+min+' мин',copy,el.querySelector('.sport'),'item')
+ show(title+' · '+min+' мин',copy,cardPicture(workoutCovers[Number(k)],title),'item')
 });
 many('[data-lightbox]').forEach(el=>el.onclick=()=>show(el.dataset.lightbox,"Фотографии до и после полного курса #Sekta.",el.querySelector('.photo'),'lightbox'));
 dialog.addEventListener('click',ev=>{

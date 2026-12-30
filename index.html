@@ -40,7 +40,7 @@ iframe{border:0;position:absolute;top:0;left:0;display:block;background:#fff;wid
 </div></header>
 <div id="canvas" class="full"><iframe title="Предпросмотр лендинга #sekta"></iframe></div>
 <script>
-const pages={"home": "01-home.html?v=0212540b", "orange": "02-orange.html?v=fd547ad8", "lime": "03-lime.html?v=2a310160"};
+const pages={"home": "01-home.html?v=eb8911df", "orange": "02-orange.html?v=596718e4", "lime": "03-lime.html?v=03d112da"};
 const frame=document.querySelector('iframe'),canvas=document.querySelector('#canvas');
 let active='',size='full',restore=null;
 function updateSize(){
@@ -66,22 +66,37 @@ function recover(point){
  const f=frame.contentWindow,d=frame.contentDocument,x=point.id?d.getElementById(point.id):d.querySelectorAll('main>section,footer')[point.n];if(!x)return;
  f.scrollTo({top:point.end?d.documentElement.scrollHeight:x.offsetTop+point.ratio*x.offsetHeight,behavior:"instant"})
 }
-frame.onload=async()=>{await frame.contentDocument.fonts.ready;recover(restore);restore=null};
+let frameVersion=0;
+frame.onload=async()=>{
+ const d=frame.contentDocument;
+ if(!d?.body?.classList.contains(active))return;
+ const version=++frameVersion;
+ await d.fonts.ready;
+ if(version!==frameVersion||d!==frame.contentDocument||!d.body.classList.contains(active))return;
+ const pos=restore;restore=null;
+ if(pos){recover(pos);requestAnimationFrame(()=>{if(version===frameVersion&&d===frame.contentDocument)recover(pos)})}
+};
+function restoreSize(point){
+ const f=frame.contentDocument;
+ recover(point);
+ const version=++frameVersion;
+ requestAnimationFrame(()=>{if(version===frameVersion&&f===frame.contentDocument)recover(point)});
+}
 function pick(k){
  if(active===k)return;
- restore=remember();active=k;
+ ++frameVersion;restore=remember()||restore;active=k;
  document.querySelectorAll('[data-t]').forEach(t=>t.setAttribute('aria-pressed',String(t.dataset.t===active)));
  frame.contentWindow.location.replace(new URL(pages[k],document.baseURI).href);history.replaceState(null,'','#'+k);
 }
 document.querySelectorAll('[data-t]').forEach(t=>t.onclick=()=>pick(t.dataset.t));
-document.querySelectorAll('[data-size]').forEach(t=>t.onclick=()=>{let point=remember();size=t.dataset.size;document.querySelectorAll('[data-size]').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.size===size)));updateSize();requestAnimationFrame(()=>recover(point))});
+document.querySelectorAll('[data-size]').forEach(t=>t.onclick=()=>{let point=remember();size=t.dataset.size;document.querySelectorAll('[data-size]').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.size===size)));updateSize();restoreSize(point)});
 const desk=document.querySelector('#desk');
 desk.onclick=()=>{
  let point=remember();
  size=size==='wide'?'full':'wide';
  const label=size==='wide'?'Показать мобильную версию':'Показать версию для компьютера';
  desk.setAttribute('aria-pressed',String(size==='wide'));desk.setAttribute('aria-label',label);desk.title=label;
- updateSize();requestAnimationFrame(()=>recover(point));
+ updateSize();restoreSize(point);
 };
 document.querySelector('#pop').onclick=()=>window.open(pages[active],'_blank','noopener');
 window.addEventListener('resize',updateSize);updateSize();pick(Object.keys(pages).includes(location.hash.slice(1))?location.hash.slice(1):'home');
