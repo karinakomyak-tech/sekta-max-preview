@@ -1,0 +1,88 @@
+<!DOCTYPE html><html lang="ru"><head><meta name="robots" content="noindex,nofollow,noarchive"><meta name="description" content="Три варианта страницы #sekta с домашними тренировками и конструктором ужина. Переключайте оформление и смотрите на разных экранах."><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#171717"><title>#sekta · Сравнить три лендинга</title><link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#242424;font-family:system-ui,-apple-system,Arial,sans-serif;color:#fff;display:flex;flex-direction:column;height:100vh;height:100dvh;overflow:hidden}
+header,nav,.controls,.sizes{display:flex;justify-content:space-between;align-items:center;gap:6px}
+header{background:#161617;box-shadow:inset 0 -1px 0 #ffffff1c;padding:10px 16px;gap:16px;position:relative;z-index:1}
+b{font-size:22px;letter-spacing:-.055em;line-height:1.1}
+nav{gap:4px}
+button{color:#e5e5e5;cursor:pointer;border:1px solid transparent;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:36px;font:550 14px/1 system-ui;letter-spacing:-.015em;background:none;border-radius:8px;padding:7px 13px}
+button:hover{background:#28282b}
+button[aria-pressed="true"]{color:#fff;background:#38383c;border-color:#47474c}
+button:focus-visible{outline:2px solid #fff;outline-offset:1px}
+button svg{display:block;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+i{display:block;width:12px;height:12px;border-radius:50%;background:#e8bbaa}
+[data-t=orange] i{background:linear-gradient(120deg,#ccadf5 50%,#fa6423 50%)}
+[data-t=lime] i{background:#d4e442}
+#canvas{flex:1;position:relative;display:flex;align-items:center;justify-content:center;min-height:0}
+iframe{border:0;position:absolute;top:0;left:0;display:block;background:#fff;width:100%;height:100%;transform-origin:0 0}
+#canvas:not(.full) iframe{border-radius:14px;box-shadow:0 5px 34px #0007}
+#canvas:not(.full){background:radial-gradient(#ffffff14 .8px,transparent .9px) 0 0/14px 14px}
+.sizes button{padding:7px 10px}
+#pop{padding:7px 9px}
+.vr{background:#49494b;width:1px;height:22px;margin:0 4px}
+@media(max-width:780px){header{padding:7px 9px;gap:4px}b{display:none}button{padding:7px;font-size:13px;gap:5px}.sizes button{padding:6px}.controls,.sizes{gap:2px}}
+@media(max-width:560px){.sizes,.vr{display:none}nav{flex:1}nav button{flex:1 0 auto;min-height:35px;font-size:clamp(11px,3.3vw,14px)}header{padding:6px 5px}#pop{padding:7px 6px}}
+@media(max-width:359px){i{display:none}}
+#desk{display:none}
+@media(max-width:560px){#desk{display:flex;padding:5px 7px;min-height:34px}#desk svg{width:19px;height:19px}nav button{padding:6px 4px;gap:4px}nav{gap:1px}}
+@media(max-width:390px){i{display:none}}
+</style></head><body>
+<header>
+<b>#sekta</b>
+<nav aria-label="Вариант оформления"><button data-t="home" aria-pressed="true"><i></i>Дома</button><button data-t="orange" aria-pressed="false"><i></i>Апельсин</button><button data-t="lime" aria-pressed="false"><i></i>Лайм</button></nav>
+<div class="controls">
+<div class="sizes" aria-label="Ширина экрана">
+<button data-size="full" title="Во всю ширину" aria-label="Во всю ширину" aria-pressed="true"><svg viewBox="0 0 24 24"><rect x="2" y="3.8" width="20" height="13.8" rx="1.6"/><path d="M12 18v3m-4 0h8"/></svg></button>
+<button data-size="tablet" title="Планшет" aria-label="Планшет" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M11 19h2"/></svg></button>
+<button data-size="mobile" title="Телефон" aria-label="Телефон" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2.2"/><path d="M11 19h2"/></svg></button>
+</div>
+<button id="desk" aria-label="Показать версию для компьютера" title="Показать версию для компьютера" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="2" y="3.8" width="20" height="13.8" rx="1.6"/><path d="M12 18v3m-4 0h8"/></svg></button><span class="vr"></span><button id="pop" aria-label="Открыть отдельно" title="Открыть отдельно"><svg viewBox="0 0 24 24"><path d="M20 13v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h6M13 4h7v7M20 4l-9 9"/></svg></button>
+</div></header>
+<div id="canvas" class="full"><iframe title="Предпросмотр лендинга #sekta"></iframe></div>
+<script>
+const pages={"home": "01-home.html", "orange": "02-orange.html", "lime": "03-lime.html"};
+const frame=document.querySelector('iframe'),canvas=document.querySelector('#canvas');
+let active='',size='full',restore=null;
+function updateSize(){
+ const s=frame.style, w=canvas.clientWidth,h=canvas.clientHeight;
+ if(innerWidth<=560 && size==='wide'){
+  const r=w/1280;canvas.className='full';s.cssText='width:1280px;height:'+Math.ceil(h/r)+'px;transform:scale('+r+')';return
+ }
+ if(size==='full'||size==='wide'||innerWidth<=560){canvas.className='full';s.cssText='';return}
+ const [x,y]=size==='mobile'?[390,844]:[768,1024],ratio=Math.min((w-20)/x,(h-24)/y,1);
+ canvas.className=size;
+ s.cssText='width:'+x+'px;height:'+y+'px;transform:translate('+Math.round((w-x*ratio)/2)+'px,'+Math.round((h-y*ratio)/2)+'px) scale('+ratio+')'
+}
+function remember(){
+ const f=frame.contentWindow,d=frame.contentDocument;
+ if(!d?.querySelector('.hero'))return null;
+ let sections=[...d.querySelectorAll('main>section,footer')],n=0;
+ sections.forEach((x,i)=>{if(x.offsetTop<=f.scrollY+2)n=i});
+ const x=sections[n];
+ return {n,ratio:Math.max((f.scrollY-x.offsetTop)/x.offsetHeight,0),end:f.scrollY+f.innerHeight>=d.documentElement.scrollHeight-1}
+}
+function recover(point){
+ if(!point)return;
+ const f=frame.contentWindow,d=frame.contentDocument,x=d.querySelectorAll('main>section,footer')[point.n];if(!x)return;
+ f.scrollTo({top:point.end?d.documentElement.scrollHeight:x.offsetTop+point.ratio*x.offsetHeight,behavior:"instant"})
+}
+frame.onload=async()=>{await frame.contentDocument.fonts.ready;recover(restore);restore=null};
+function pick(k){
+ if(active===k)return;
+ restore=remember();active=k;
+ document.querySelectorAll('[data-t]').forEach(t=>t.setAttribute('aria-pressed',String(t.dataset.t===active)));
+ frame.contentWindow.location.replace(pages[k]);history.replaceState(null,'','#'+k);
+}
+document.querySelectorAll('[data-t]').forEach(t=>t.onclick=()=>pick(t.dataset.t));
+document.querySelectorAll('[data-size]').forEach(t=>t.onclick=()=>{let point=remember();size=t.dataset.size;document.querySelectorAll('[data-size]').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.size===size)));updateSize();requestAnimationFrame(()=>recover(point))});
+const desk=document.querySelector('#desk');
+desk.onclick=()=>{
+ let point=remember();
+ size=size==='wide'?'full':'wide';
+ const label=size==='wide'?'Показать мобильную версию':'Показать версию для компьютера';
+ desk.setAttribute('aria-pressed',String(size==='wide'));desk.setAttribute('aria-label',label);desk.title=label;
+ updateSize();requestAnimationFrame(()=>recover(point));
+};
+document.querySelector('#pop').onclick=()=>window.open(pages[active],'_blank','noopener');
+window.addEventListener('resize',updateSize);updateSize();pick(Object.keys(pages).includes(location.hash.slice(1))?location.hash.slice(1):'home');
+</script></body></html>
